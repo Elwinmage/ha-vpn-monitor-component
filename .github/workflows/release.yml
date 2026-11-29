@@ -41,7 +41,7 @@ jobs:
           fi
       - run: pip install pytest-homeassistant-custom-component
       - run: python -m pytest tests/integration -q --cov --cov-config=.coveragerc
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Card typecheck and smoke test
@@ -85,7 +85,7 @@ jobs:
           git tag -a "v${VERSION}" -m "v${VERSION}"
           git push origin "HEAD:${GITHUB_REF_NAME}" "v${VERSION}"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
