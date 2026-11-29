@@ -200,3 +200,15 @@ async def test_options_flow_of_a_single_tunnel_provider(
     # the tunnels the entry already had are kept
     assert setup_entry.options[CONF_TUNNELS] == ["wg0", "wg1"]
     assert setup_entry.options[CONF_SCAN_INTERVAL] == 120
+
+
+async def test_a_failed_attempt_says_why_in_the_log(
+    hass: HomeAssistant,
+    mock_provider: FakeProvider,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """The form shows a generic reason; the log must carry the real one."""
+    mock_provider.error = VpnConnectionError("192.168.0.4:1195: no answer")
+    result = await start(hass)
+    await hass.config_entries.flow.async_configure(result["flow_id"], SERVER_INPUT)
+    assert "192.168.0.4:1195: no answer" in caplog.text

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 from pathlib import Path
 
 import pytest
@@ -137,6 +138,7 @@ class FakeManagement:
         self.fail = fail
         self.commands: list[str] = []
         self.server: asyncio.Server | None = None
+        self.said_goodbye = asyncio.Event()
 
     async def start(self) -> int:
         self.server = await asyncio.start_server(self._handle, "127.0.0.1", 0)
@@ -168,14 +170,18 @@ class FakeManagement:
                 break
             command = raw.decode().strip()
             self.commands.append(command)
-            writer.write(b">CLIENT:ESTABLISHED,1\n")  # an asynchronous notice
-            if self.fail:
-                writer.write(f"{self.fail}\n".encode())
-            elif command.startswith("status"):
-                writer.write(STATUS_V2.encode())
-            elif command.startswith("kill"):
-                writer.write(b"SUCCESS: common name found, 1 client(s) killed\n")
-            await writer.drain()
+            if command == "quit":
+                self.said_goodbye.set()
+                break
+            with contextlib.suppress(ConnectionError):
+                writer.write(b">CLIENT:ESTABLISHED,1\n")  # an asynchronous notice
+                if self.fail:
+                    writer.write(f"{self.fail}\n".encode())
+                elif command.startswith("status"):
+                    writer.write(STATUS_V2.encode())
+                elif command.startswith("kill"):
+                    writer.write(b"SUCCESS: common name found, 1 client(s) killed\n")
+                await writer.drain()
 
 
 def build_management(hass: HomeAssistant, port: int, password: str = "") -> OpenVpnManagementProvider:
@@ -197,7 +203,7 @@ async def test_management_provider(hass: HomeAssistant, socket_enabled: None) ->
     assert data.tunnels[TUNNEL].peers["laptop"].connected is True
 
     await provider.async_disconnect_peer(TUNNEL, "laptop")
-    assert server.commands[-1] == "kill laptop"
+    assert "kill laptop" in server.commands
     await server.stop()
 
 
@@ -275,7 +281,7 @@ async def test_management_provider_times_out(
     monkeypatch.setattr("custom_components.vpn_monitor.providers.openvpn.DEFAULT_TIMEOUT", 0.2)
     server = await asyncio.start_server(never_answer, "127.0.0.1", 0)
     port = server.sockets[0].getsockname()[1]
-    with pytest.raises(VpnConnectionError, match="no answer"):
+    with pytest.raises(VpnConnectionError, match="connected but no answer"):
         await build_management(hass, port).async_check()
     release.set()
     server.close()
@@ -313,3 +319,31 @@ async def test_management_provider_when_the_socket_breaks(
     monkeypatch.setattr(asyncio, "open_connection", open_connection)
     with pytest.raises(VpnConnectionError, match="broken pipe"):
         await build_management(hass, 1234).async_check()
+
+
+async def test_a_filtered_port_is_told_apart_from_a_refusal(
+    hass: HomeAssistant, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Dropped packets give a timeout with no message of its own."""
+
+    async def never_connects(host: str, port: int):
+        await asyncio.sleep(10)
+
+    monkeypatch.setattr("custom_components.vpn_monitor.providers.openvpn.CONNECT_TIMEOUT", 0.1)
+    monkeypatch.setattr(asyncio, "open_connection", never_connects)
+    with pytest.raises(VpnConnectionError, match="saturated"):
+        await build_management(hass, 1195).async_check()
+
+
+async def test_every_exchange_ends_with_quit(hass: HomeAssistant, socket_enabled: None) -> None:
+    """The management interface serves one client at a time.
+
+    Leaving the session to time out fills its one-slot queue, after which the
+    server stops accepting anything: saying goodbye frees the slot at once.
+    """
+    server = FakeManagement()
+    port = await server.start()
+    await build_management(hass, port).async_check()
+    await asyncio.wait_for(server.said_goodbye.wait(), timeout=2)
+    assert server.commands == ["status 2", "quit"]
+    await server.stop()

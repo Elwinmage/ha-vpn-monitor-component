@@ -43,6 +43,9 @@ from . import (
 _LOGGER = logging.getLogger(__name__)
 
 DEFAULT_MANAGEMENT_PORT = 5555
+# A TCP connection on a local network is immediate; waiting longer only delays
+# the verdict when packets are being dropped
+CONNECT_TIMEOUT = 5
 DEFAULT_STATUS_PATH = "/var/log/openvpn/status.log"
 # One tunnel per server: an OpenVPN instance serves a single virtual network
 TUNNEL = "openvpn"
@@ -265,9 +268,17 @@ class OpenVpnManagementProvider(OpenVpnBase):
         password = self.data.get(CONF_PASSWORD) or ""
         try:
             reader, writer = await asyncio.wait_for(
-                asyncio.open_connection(host, port), timeout=DEFAULT_TIMEOUT
+                asyncio.open_connection(host, port), timeout=CONNECT_TIMEOUT
             )
-        except (OSError, TimeoutError) as err:
+        except TimeoutError as err:
+            # No refusal and no acceptance: the packets are going nowhere
+            raise VpnConnectionError(
+                f"{host}:{port}: no connection within {CONNECT_TIMEOUT}s. The port is "
+                "filtered, the host is unreachable, or the management interface is "
+                "saturated: it accepts one client at a time, and connections left open "
+                "fill its queue (ss -lntp shows a Recv-Q above zero)"
+            ) from err
+        except OSError as err:
             raise VpnConnectionError(f"{host}:{port}: {err}") from err
 
         try:
@@ -309,11 +320,22 @@ class OpenVpnManagementProvider(OpenVpnBase):
                 return "\n".join(lines)
         except (VpnProviderError, TimeoutError) as err:
             if isinstance(err, TimeoutError):
-                raise VpnConnectionError(f"{host}:{port}: no answer") from err
+                # Connected, but silent: the management interface only talks to
+                # one client at a time, so another session may hold it
+                raise VpnConnectionError(
+                    f"{host}:{port}: connected but no answer within {DEFAULT_TIMEOUT}s, "
+                    "another client may be holding the management interface"
+                ) from err
             raise
         except OSError as err:
             raise VpnConnectionError(f"{host}:{port}: {err}") from err
         finally:
+            # The management interface serves one client at a time: say goodbye so
+            # it frees the session now rather than when it notices the closed socket
+            with contextlib.suppress(OSError, RuntimeError, TimeoutError):
+                writer.write(b"quit\n")
+                # drained, so the goodbye really leaves before the socket closes
+                await asyncio.wait_for(writer.drain(), timeout=1)
             writer.close()
             with contextlib.suppress(OSError, asyncio.TimeoutError):
                 await writer.wait_closed()

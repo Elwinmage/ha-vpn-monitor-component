@@ -62,7 +62,12 @@ async def _async_check(hass: HomeAssistant, data: dict[str, Any]) -> tuple[VpnPr
 
 
 def _errors_of(err: Exception) -> dict[str, str]:
-    """Map a provider failure onto the error shown under the form."""
+    """Map a provider failure onto the error shown under the form.
+
+    The form can only show one of four generic reasons, so the real one is
+    logged: it is what tells a refused connection from a silent server.
+    """
+    _LOGGER.warning("Could not reach the VPN server: %s", err)
     if isinstance(err, ValueError):
         return {"base": "invalid_target"}
     if isinstance(err, VpnAuthError):
