@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.coverage
+.pytest_cache/
+reports/
+node_modules/
+card/dist/
+custom_components/vpn_monitor/frontend/
+*.tgz
+.mypy_cache/
+.ruff_cache/

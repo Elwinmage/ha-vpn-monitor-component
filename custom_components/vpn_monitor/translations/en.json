@@ -1,0 +1,171 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "VPN Monitor",
+        "description": "Which kind of VPN server do you want to monitor?",
+        "data": {
+          "provider": "VPN server"
+        }
+      },
+      "server": {
+        "title": "VPN Monitor",
+        "data": {
+          "url": "URL",
+          "api_key": "API key",
+          "verify_ssl": "Verify the SSL certificate",
+          "host": "Host",
+          "port": "Port",
+          "password": "Password",
+          "path": "Status file"
+        },
+        "data_description": {
+          "url": "For instance http://192.168.0.10:10086, including the app prefix if you set one.",
+          "api_key": "Settings → API Keys in WGDashboard, once the function is enabled.",
+          "host": "Address of the server the management interface listens on.",
+          "password": "Only if the management interface asks for one.",
+          "path": "Path of the file the status directive writes, readable by Home Assistant."
+        },
+        "description": "How to reach this {provider} server."
+      },
+      "reauth_confirm": {
+        "title": "VPN Monitor",
+        "data": {
+          "url": "URL",
+          "api_key": "API key",
+          "verify_ssl": "Verify the SSL certificate",
+          "host": "Host",
+          "port": "Port",
+          "password": "Password",
+          "path": "Status file"
+        },
+        "data_description": {
+          "url": "For instance http://192.168.0.10:10086, including the app prefix if you set one.",
+          "api_key": "Settings → API Keys in WGDashboard, once the function is enabled.",
+          "host": "Address of the server the management interface listens on.",
+          "password": "Only if the management interface asks for one.",
+          "path": "Path of the file the status directive writes, readable by Home Assistant."
+        },
+        "description": "The {provider} server refused the stored credentials. Enter them again."
+      },
+      "reconfigure": {
+        "title": "VPN Monitor",
+        "data": {
+          "url": "URL",
+          "api_key": "API key",
+          "verify_ssl": "Verify the SSL certificate",
+          "host": "Host",
+          "port": "Port",
+          "password": "Password",
+          "path": "Status file"
+        },
+        "data_description": {
+          "url": "For instance http://192.168.0.10:10086, including the app prefix if you set one.",
+          "api_key": "Settings → API Keys in WGDashboard, once the function is enabled.",
+          "host": "Address of the server the management interface listens on.",
+          "password": "Only if the management interface asks for one.",
+          "path": "Path of the file the status directive writes, readable by Home Assistant."
+        },
+        "description": "Change how this {provider} server is reached."
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid credentials",
+      "invalid_target": "Invalid address",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This server is already configured",
+      "reauth_successful": "Credentials updated",
+      "reconfigure_successful": "Reconfigured",
+      "wrong_server": "This is another server"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "VPN Monitor",
+        "description": "What to poll, and how often.",
+        "data": {
+          "tunnels": "Monitored tunnels",
+          "scan_interval": "Polling interval",
+          "realtime_traffic": "Instant throughput"
+        },
+        "data_description": {
+          "realtime_traffic": "WGDashboard measures it over one second, so each poll takes one extra second per tunnel that is up."
+        }
+      }
+    }
+  },
+  "selector": {
+    "provider": {
+      "options": {
+        "wgdashboard": "WireGuard (through WGDashboard)",
+        "openvpn": "OpenVPN (management interface)",
+        "openvpn_status": "OpenVPN (status file)"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "Connected"
+      }
+    },
+    "button": {
+      "disconnect": {
+        "name": "Disconnect"
+      },
+      "refresh": {
+        "name": "Refresh"
+      },
+      "reset_data": {
+        "name": "Reset counters"
+      }
+    },
+    "sensor": {
+      "connected_peers": {
+        "name": "Connected peers"
+      },
+      "total_peers": {
+        "name": "Peers"
+      },
+      "tunnels": {
+        "name": "Tunnels"
+      },
+      "data_received": {
+        "name": "Received"
+      },
+      "data_sent": {
+        "name": "Sent"
+      },
+      "download_speed": {
+        "name": "Download"
+      },
+      "upload_speed": {
+        "name": "Upload"
+      },
+      "address": {
+        "name": "Address"
+      },
+      "listen_port": {
+        "name": "Listen port"
+      },
+      "latest_handshake": {
+        "name": "Connected since"
+      },
+      "endpoint": {
+        "name": "Endpoint"
+      }
+    },
+    "switch": {
+      "access": {
+        "name": "Access"
+      },
+      "tunnel": {
+        "name": "Tunnel"
+      }
+    }
+  }
+}

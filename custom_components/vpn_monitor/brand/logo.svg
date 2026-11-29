@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 280" width="1500" height="280">
+  <g transform="translate(-16.44 2.72) scale(0.5321)">
+
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4cc3f7"/>
+      <stop offset="55%" stop-color="#1f8ede"/>
+      <stop offset="100%" stop-color="#1263b0"/>
+    </linearGradient>
+  </defs>
+
+<path d="M256 40 L76 104 V252 C76 352 148 438 256 476 C364 438 436 352 436 252 V104 Z" fill="url(#shield)" stroke="url(#shield)" stroke-width="26" stroke-linejoin="round"/>
+<path d="M256 40 L76 104 V252 C76 352 148 438 256 476 C364 438 436 352 436 252 V104 Z" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="10" stroke-linejoin="round"/>
+<line x1="256" y1="248" x2="256" y2="128" stroke="#ffffff" stroke-width="20" stroke-linecap="round"/>
+<line x1="256" y1="248" x2="346" y2="296" stroke="#ffffff" stroke-width="20" stroke-linecap="round"/>
+<line x1="256" y1="248" x2="166" y2="296" stroke="#ffffff" stroke-width="20" stroke-linecap="round"/>
+<circle cx="256" cy="128" r="22" fill="#ffffff"/>
+<circle cx="346" cy="296" r="22" fill="#ffffff"/>
+<circle cx="166" cy="296" r="22" fill="#ffffff"/>
+<circle cx="256" cy="248" r="38" fill="#ffffff"/>
+  </g>
+  <text x="250" y="178" font-family="Inter, Roboto, DejaVu Sans, sans-serif"
+        font-size="128" font-weight="600" letter-spacing="-3" fill="#13293d">VPN Monitor</text>
+</svg>

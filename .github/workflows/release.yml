@@ -1,0 +1,116 @@
+name: Release
+
+# Manual release: Actions > Release > Run workflow, enter the version.
+# Bumps the manifest, tags, builds the card into the integration and publishes
+# the GitHub release HACS downloads (vpn_monitor.zip).
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (x.y.z, without v)"
+        required: true
+        type: string
+      prerelease:
+        description: "Pre-release (HACS shows it only to users who enable beta versions)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Validate version
+        run: |
+          [[ "${{ inputs.version }}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-?(a|b|rc)[0-9]+)?$ ]] \
+            || { echo "::error::invalid version '${{ inputs.version }}'"; exit 1; }
+          git fetch --tags --quiet
+          if git rev-parse -q --verify "refs/tags/v${{ inputs.version }}" >/dev/null; then
+            echo "::error::tag v${{ inputs.version }} already exists"; exit 1
+          fi
+      - run: pip install pytest-homeassistant-custom-component
+      - run: python -m pytest tests/integration -q --cov --cov-config=.coveragerc
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Card typecheck and smoke test
+        run: npm ci --prefix card && npm --prefix card run lint && npm --prefix card test
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Bump the manifest version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          python - <<'PY'
+          import json, os
+          path = "custom_components/vpn_monitor/manifest.json"
+          manifest = json.load(open(path))
+          manifest["version"] = os.environ["VERSION"]
+          with open(path, "w") as fh:
+              json.dump(manifest, fh, indent=2)
+              fh.write("\n")
+          PY
+          git diff --stat
+
+      - name: Commit and tag
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git commit -am "Release v${VERSION}"
+          fi
+          git tag -a "v${VERSION}" -m "v${VERSION}"
+          git push origin "HEAD:${GITHUB_REF_NAME}" "v${VERSION}"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: card/package-lock.json
+
+      - name: Build the card served by the integration
+        working-directory: card
+        run: |
+          npm ci
+          npm run build
+          grep -q "${{ inputs.version }}" ../custom_components/vpn_monitor/frontend/vpn-monitor-card.js
+
+      - name: Build HACS archive
+        run: |
+          cd custom_components/vpn_monitor
+          zip -qr "${GITHUB_WORKSPACE}/vpn_monitor.zip" . -x '__pycache__/*' '*/__pycache__/*' '*.pyc'
+          unzip -l "${GITHUB_WORKSPACE}/vpn_monitor.zip" | tail -n 3
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          flags=()
+          [[ "${{ inputs.prerelease }}" == "true" ]] && flags+=(--prerelease)
+          gh release create "v${VERSION}" \
+            vpn_monitor.zip \
+            --title "v${VERSION}" --generate-notes --verify-tag "${flags[@]}"

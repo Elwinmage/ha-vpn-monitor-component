@@ -1,0 +1,171 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "VPN Monitor",
+        "description": "Welk soort VPN-server wil je volgen?",
+        "data": {
+          "provider": "VPN-server"
+        }
+      },
+      "server": {
+        "title": "VPN Monitor",
+        "data": {
+          "url": "URL",
+          "api_key": "API-sleutel",
+          "verify_ssl": "SSL-certificaat controleren",
+          "host": "Host",
+          "port": "Poort",
+          "password": "Wachtwoord",
+          "path": "Statusbestand"
+        },
+        "data_description": {
+          "url": "Bijvoorbeeld http://192.168.0.10:10086, met app-prefix als je die hebt ingesteld.",
+          "api_key": "Instellingen → API Keys in WGDashboard, nadat de functie is ingeschakeld.",
+          "host": "Adres waarop de management-interface luistert.",
+          "password": "Alleen als de management-interface erom vraagt.",
+          "path": "Pad van het bestand dat de status-directive schrijft, leesbaar voor Home Assistant."
+        },
+        "description": "Hoe deze {provider}-server bereikt wordt."
+      },
+      "reauth_confirm": {
+        "title": "VPN Monitor",
+        "data": {
+          "url": "URL",
+          "api_key": "API-sleutel",
+          "verify_ssl": "SSL-certificaat controleren",
+          "host": "Host",
+          "port": "Poort",
+          "password": "Wachtwoord",
+          "path": "Statusbestand"
+        },
+        "data_description": {
+          "url": "Bijvoorbeeld http://192.168.0.10:10086, met app-prefix als je die hebt ingesteld.",
+          "api_key": "Instellingen → API Keys in WGDashboard, nadat de functie is ingeschakeld.",
+          "host": "Adres waarop de management-interface luistert.",
+          "password": "Alleen als de management-interface erom vraagt.",
+          "path": "Pad van het bestand dat de status-directive schrijft, leesbaar voor Home Assistant."
+        },
+        "description": "De {provider}-server heeft de opgeslagen gegevens geweigerd. Voer ze opnieuw in."
+      },
+      "reconfigure": {
+        "title": "VPN Monitor",
+        "data": {
+          "url": "URL",
+          "api_key": "API-sleutel",
+          "verify_ssl": "SSL-certificaat controleren",
+          "host": "Host",
+          "port": "Poort",
+          "password": "Wachtwoord",
+          "path": "Statusbestand"
+        },
+        "data_description": {
+          "url": "Bijvoorbeeld http://192.168.0.10:10086, met app-prefix als je die hebt ingesteld.",
+          "api_key": "Instellingen → API Keys in WGDashboard, nadat de functie is ingeschakeld.",
+          "host": "Adres waarop de management-interface luistert.",
+          "password": "Alleen als de management-interface erom vraagt.",
+          "path": "Pad van het bestand dat de status-directive schrijft, leesbaar voor Home Assistant."
+        },
+        "description": "Wijzig hoe deze {provider}-server bereikt wordt."
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbinding mislukt",
+      "invalid_auth": "Ongeldige gegevens",
+      "invalid_target": "Ongeldig adres",
+      "unknown": "Onverwachte fout"
+    },
+    "abort": {
+      "already_configured": "Deze server is al geconfigureerd",
+      "reauth_successful": "Gegevens bijgewerkt",
+      "reconfigure_successful": "Opnieuw geconfigureerd",
+      "wrong_server": "Dit is een andere server"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "VPN Monitor",
+        "description": "Wat wordt opgevraagd, en hoe vaak.",
+        "data": {
+          "tunnels": "Gevolgde tunnels",
+          "scan_interval": "Opvraaginterval",
+          "realtime_traffic": "Momentane doorvoer"
+        },
+        "data_description": {
+          "realtime_traffic": "WGDashboard meet die over één seconde, dus elke opvraag duurt per actieve tunnel één seconde langer."
+        }
+      }
+    }
+  },
+  "selector": {
+    "provider": {
+      "options": {
+        "wgdashboard": "WireGuard (via WGDashboard)",
+        "openvpn": "OpenVPN (management-interface)",
+        "openvpn_status": "OpenVPN (statusbestand)"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "Verbonden"
+      }
+    },
+    "button": {
+      "disconnect": {
+        "name": "Verbreken"
+      },
+      "refresh": {
+        "name": "Vernieuwen"
+      },
+      "reset_data": {
+        "name": "Tellers op nul zetten"
+      }
+    },
+    "sensor": {
+      "connected_peers": {
+        "name": "Verbonden peers"
+      },
+      "total_peers": {
+        "name": "Peers"
+      },
+      "tunnels": {
+        "name": "Tunnels"
+      },
+      "data_received": {
+        "name": "Ontvangen"
+      },
+      "data_sent": {
+        "name": "Verzonden"
+      },
+      "download_speed": {
+        "name": "Download"
+      },
+      "upload_speed": {
+        "name": "Upload"
+      },
+      "address": {
+        "name": "Adres"
+      },
+      "listen_port": {
+        "name": "Luisterpoort"
+      },
+      "latest_handshake": {
+        "name": "Verbonden sinds"
+      },
+      "endpoint": {
+        "name": "Eindpunt"
+      }
+    },
+    "switch": {
+      "access": {
+        "name": "Toegang"
+      },
+      "tunnel": {
+        "name": "Tunnel"
+      }
+    }
+  }
+}

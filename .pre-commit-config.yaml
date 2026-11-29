@@ -1,0 +1,60 @@
+# pre-commit install  # then hooks run on every commit; CI runs them on every push
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-merge-conflict
+      - id: check-json
+      - id: check-toml
+      - id: check-yaml
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+      - id: check-added-large-files
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.9
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: translations
+        name: translations match strings.json
+        language: python
+        entry: python scripts/check_translations.py
+        files: ^custom_components/vpn_monitor/(strings\.json|translations/.*\.json)$
+        pass_filenames: false
+      - id: card
+        name: card typecheck and smoke test
+        entry: sh -c 'npm --prefix card run lint && npm --prefix card test'
+        language: system
+        files: ^card/(src/.*\.ts|test/.*\.mjs|tsconfig\.json|package\.json|build\.mjs)$
+        pass_filenames: false
+      # identical dependency lists let these hooks share one environment
+      - id: integration-mypy
+        name: integration typecheck (mypy)
+        language: python
+        # Home Assistant 2026.9 and later require Python 3.14.2
+        language_version: python3.14
+        additional_dependencies: &hass_deps [pytest-homeassistant-custom-component, mypy]
+        entry: python -m mypy custom_components/vpn_monitor --ignore-missing-imports --follow-imports=silent
+        files: ^custom_components/vpn_monitor/.*\.py$
+        pass_filenames: false
+      - id: integration-tests
+        name: integration tests (pytest, 100 % coverage)
+        language: python
+        language_version: python3.14
+        additional_dependencies: *hass_deps
+        entry: >-
+          python -m pytest -q -p no:cacheprovider tests/integration
+          --cov --cov-config=.coveragerc
+          --cov-report=term-missing --cov-report=xml:reports/coverage.xml
+          --cov-report=html:reports/htmlcov
+        files: ^(custom_components/vpn_monitor/|tests/|\.coveragerc$)
+        pass_filenames: false

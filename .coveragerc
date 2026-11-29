@@ -1,0 +1,15 @@
+# Coverage configuration for the vpn_monitor integration (single source of truth).
+[run]
+source = custom_components/vpn_monitor
+branch = False
+
+[report]
+# exclude_also ADDS to the built-in defaults (pragma: no cover, ...)
+exclude_also =
+    if TYPE_CHECKING:
+    raise AssertionError
+    raise NotImplementedError
+
+show_missing = True
+skip_covered = False
+fail_under = 100

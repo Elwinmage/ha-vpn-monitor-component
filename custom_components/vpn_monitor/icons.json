@@ -1,0 +1,29 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "connected": { "default": "mdi:lan-connect", "state": { "off": "mdi:lan-disconnect" } }
+    },
+    "button": {
+      "disconnect": { "default": "mdi:close-network" },
+      "refresh": { "default": "mdi:refresh" },
+      "reset_data": { "default": "mdi:backup-restore" }
+    },
+    "sensor": {
+      "address": { "default": "mdi:ip-network" },
+      "connected_peers": { "default": "mdi:account-check" },
+      "data_received": { "default": "mdi:download" },
+      "data_sent": { "default": "mdi:upload" },
+      "download_speed": { "default": "mdi:download-network" },
+      "endpoint": { "default": "mdi:web" },
+      "latest_handshake": { "default": "mdi:clock-outline" },
+      "listen_port": { "default": "mdi:ethernet-cable" },
+      "total_peers": { "default": "mdi:account-group" },
+      "tunnels": { "default": "mdi:vpn" },
+      "upload_speed": { "default": "mdi:upload-network" }
+    },
+    "switch": {
+      "access": { "default": "mdi:account-lock-open", "state": { "off": "mdi:account-lock" } },
+      "tunnel": { "default": "mdi:vpn" }
+    }
+  }
+}

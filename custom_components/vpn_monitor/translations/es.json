@@ -1,0 +1,171 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "VPN Monitor",
+        "description": "¿Qué tipo de servidor VPN quiere supervisar?",
+        "data": {
+          "provider": "Servidor VPN"
+        }
+      },
+      "server": {
+        "title": "VPN Monitor",
+        "data": {
+          "url": "URL",
+          "api_key": "Clave de API",
+          "verify_ssl": "Verificar el certificado SSL",
+          "host": "Host",
+          "port": "Puerto",
+          "password": "Contraseña",
+          "path": "Archivo de estado"
+        },
+        "data_description": {
+          "url": "Por ejemplo http://192.168.0.10:10086, con el prefijo de aplicación si ha definido uno.",
+          "api_key": "Ajustes → API Keys en WGDashboard, tras activar la función.",
+          "host": "Dirección en la que escucha la interfaz de gestión.",
+          "password": "Solo si la interfaz de gestión la pide.",
+          "path": "Ruta del archivo que escribe la directiva status, legible por Home Assistant."
+        },
+        "description": "Cómo llegar a este servidor {provider}."
+      },
+      "reauth_confirm": {
+        "title": "VPN Monitor",
+        "data": {
+          "url": "URL",
+          "api_key": "Clave de API",
+          "verify_ssl": "Verificar el certificado SSL",
+          "host": "Host",
+          "port": "Puerto",
+          "password": "Contraseña",
+          "path": "Archivo de estado"
+        },
+        "data_description": {
+          "url": "Por ejemplo http://192.168.0.10:10086, con el prefijo de aplicación si ha definido uno.",
+          "api_key": "Ajustes → API Keys en WGDashboard, tras activar la función.",
+          "host": "Dirección en la que escucha la interfaz de gestión.",
+          "password": "Solo si la interfaz de gestión la pide.",
+          "path": "Ruta del archivo que escribe la directiva status, legible por Home Assistant."
+        },
+        "description": "El servidor {provider} ha rechazado las credenciales guardadas. Introdúzcalas de nuevo."
+      },
+      "reconfigure": {
+        "title": "VPN Monitor",
+        "data": {
+          "url": "URL",
+          "api_key": "Clave de API",
+          "verify_ssl": "Verificar el certificado SSL",
+          "host": "Host",
+          "port": "Puerto",
+          "password": "Contraseña",
+          "path": "Archivo de estado"
+        },
+        "data_description": {
+          "url": "Por ejemplo http://192.168.0.10:10086, con el prefijo de aplicación si ha definido uno.",
+          "api_key": "Ajustes → API Keys en WGDashboard, tras activar la función.",
+          "host": "Dirección en la que escucha la interfaz de gestión.",
+          "password": "Solo si la interfaz de gestión la pide.",
+          "path": "Ruta del archivo que escribe la directiva status, legible por Home Assistant."
+        },
+        "description": "Cambiar cómo se llega a este servidor {provider}."
+      }
+    },
+    "error": {
+      "cannot_connect": "No se pudo conectar",
+      "invalid_auth": "Credenciales no válidas",
+      "invalid_target": "Dirección no válida",
+      "unknown": "Error inesperado"
+    },
+    "abort": {
+      "already_configured": "Este servidor ya está configurado",
+      "reauth_successful": "Credenciales actualizadas",
+      "reconfigure_successful": "Reconfigurado",
+      "wrong_server": "Se trata de otro servidor"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "VPN Monitor",
+        "description": "Qué se consulta y con qué frecuencia.",
+        "data": {
+          "tunnels": "Túneles supervisados",
+          "scan_interval": "Intervalo de consulta",
+          "realtime_traffic": "Caudal instantáneo"
+        },
+        "data_description": {
+          "realtime_traffic": "WGDashboard lo mide durante un segundo, por lo que cada consulta tarda un segundo más por túnel activo."
+        }
+      }
+    }
+  },
+  "selector": {
+    "provider": {
+      "options": {
+        "wgdashboard": "WireGuard (mediante WGDashboard)",
+        "openvpn": "OpenVPN (interfaz de gestión)",
+        "openvpn_status": "OpenVPN (archivo de estado)"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "Conectado"
+      }
+    },
+    "button": {
+      "disconnect": {
+        "name": "Desconectar"
+      },
+      "refresh": {
+        "name": "Actualizar"
+      },
+      "reset_data": {
+        "name": "Poner contadores a cero"
+      }
+    },
+    "sensor": {
+      "connected_peers": {
+        "name": "Pares conectados"
+      },
+      "total_peers": {
+        "name": "Pares"
+      },
+      "tunnels": {
+        "name": "Túneles"
+      },
+      "data_received": {
+        "name": "Recibido"
+      },
+      "data_sent": {
+        "name": "Enviado"
+      },
+      "download_speed": {
+        "name": "Descarga"
+      },
+      "upload_speed": {
+        "name": "Subida"
+      },
+      "address": {
+        "name": "Dirección"
+      },
+      "listen_port": {
+        "name": "Puerto de escucha"
+      },
+      "latest_handshake": {
+        "name": "Conectado desde"
+      },
+      "endpoint": {
+        "name": "Punto final"
+      }
+    },
+    "switch": {
+      "access": {
+        "name": "Acceso"
+      },
+      "tunnel": {
+        "name": "Túnel"
+      }
+    }
+  }
+}
