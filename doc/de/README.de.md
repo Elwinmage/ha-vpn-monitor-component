@@ -1,16 +1,37 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../custom_components/vpn_monitor/brand/dark_logo.png">
+    <img src="../../custom_components/vpn_monitor/brand/logo.png" alt="VPN Monitor" width="420">
+  </picture>
+</p>
+
 # VPN Monitor für Home Assistant
 
-[![hacs][hacs-badge]][hacs]
-[![release][release-badge]][release]
+[![GH-release](https://img.shields.io/github/v/release/Elwinmage/ha-vpn-monitor-component.svg?style=flat-square)](https://github.com/Elwinmage/ha-vpn-monitor-component/releases)
+[![GH-last-commit](https://img.shields.io/github/last-commit/Elwinmage/ha-vpn-monitor-component.svg?style=flat-square)](https://github.com/Elwinmage/ha-vpn-monitor-component/commits/main)
+[![tests](https://img.shields.io/github/actions/workflow/status/Elwinmage/ha-vpn-monitor-component/integration.yml?branch=main&style=flat-square&label=tests)](https://github.com/Elwinmage/ha-vpn-monitor-component/actions/workflows/integration.yml)
+[![hassfest](https://img.shields.io/github/actions/workflow/status/Elwinmage/ha-vpn-monitor-component/hassfest.yml?branch=main&style=flat-square&label=hassfest)](https://github.com/Elwinmage/ha-vpn-monitor-component/actions/workflows/hassfest.yml)
+[![HACS](https://img.shields.io/github/actions/workflow/status/Elwinmage/ha-vpn-monitor-component/hacs.yml?branch=main&style=flat-square&label=HACS)](https://github.com/Elwinmage/ha-vpn-monitor-component/actions/workflows/hacs.yml)
+[![Marketplace Badge](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg?style=flat-square)](https://github.com/Elwinmage/ha-vpn-monitor-component)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+
+**Verfügbare Sprachen:**
+[<img src="https://flagcdn.com/48x36/fr.png" width="24" height="18" alt="Français" />](../fr/README.fr.md)
+[<img src="https://flagcdn.com/48x36/gb.png" width="24" height="18" alt="English" />](../../README.md)
+[<img src="https://flagcdn.com/48x36/es.png" width="24" height="18" alt="Español" />](../es/README.es.md)
+[<img src="https://flagcdn.com/48x36/de.png" width="24" height="18" alt="Deutsch" />](README.de.md)
+[<img src="https://flagcdn.com/48x36/pl.png" width="24" height="18" alt="Polski" />](../pl/README.pl.md)
+[<img src="https://flagcdn.com/48x36/pt.png" width="24" height="18" alt="Português" />](../pt/README.pt.md)
+[<img src="https://flagcdn.com/48x36/it.png" width="24" height="18" alt="Italiano" />](../it/README.it.md)
+[<img src="https://flagcdn.com/48x36/nl.png" width="24" height="18" alt="Nederlands" />](../nl/README.nl.md)
 
 Verfolgen Sie die Peers Ihrer VPN-Server in Home Assistant: wer verbunden ist,
 seit wann, wie viele Daten übertragen wurden und von welcher öffentlichen
 Adresse. Eine Integration, eine Lovelace-Karte, mehrere VPN-Technologien.
 
-[🇬🇧 English](../../README.md) · [🇫🇷 Français](../fr/README.fr.md) · 🇩🇪 Deutsch ·
-[🇪🇸 Español](../es/README.es.md) · [🇮🇹 Italiano](../it/README.it.md) ·
-[🇳🇱 Nederlands](../nl/README.nl.md) · [🇵🇱 Polski](../pl/README.pl.md) ·
-[🇵🇹 Português](../pt/README.pt.md)
+<p align="center">
+  <img src="../images/card.png" alt="Die VPN-Monitor-Karte: die Peers einer WireGuard-Schnittstelle, mit Demonstrationsdaten" width="548">
+</p>
 
 ## Unterstützte Server
 
@@ -158,7 +179,3 @@ meldet, in die Form der Modelle aus `models.py`, erklären Sie in den
 Capabilities, was er kann, und Entitäten, Optionen und Karte folgen.
 
 [WGDashboard]: https://github.com/donaldzou/WGDashboard
-[hacs]: https://github.com/hacs/integration
-[hacs-badge]: https://img.shields.io/badge/HACS-Custom-41BDF5.svg
-[release]: https://github.com/Elwinmage/ha-vpn-monitor-component/releases
-[release-badge]: https://img.shields.io/github/v/release/Elwinmage/ha-vpn-monitor-component

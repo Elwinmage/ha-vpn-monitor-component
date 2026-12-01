@@ -1,0 +1,194 @@
+<meta charset='utf-8'><style>body{font:16px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:860px;margin:24px auto;padding:0 24px}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:6px 13px}code{background:#eff1f3;padding:.2em .4em;border-radius:6px;font-size:85%}pre code{display:block;padding:16px}blockquote{border-left:.25em solid #d0d7de;color:#59636e;margin:0;padding:0 1em}h1,h2{border-bottom:1px solid #d0d7de;padding-bottom:.3em}</style><p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../custom_components/vpn_monitor/brand/dark_logo.png">
+    <img src="../../custom_components/vpn_monitor/brand/logo.png" alt="VPN Monitor" width="420">
+  </picture>
+</p>
+
+<h1>VPN Monitor dla Home Assistant</h1>
+<p><a href="https://github.com/Elwinmage/ha-vpn-monitor-component/releases"><img alt="GH-release" src="https://img.shields.io/github/v/release/Elwinmage/ha-vpn-monitor-component.svg?style=flat-square" /></a>
+<a href="https://github.com/Elwinmage/ha-vpn-monitor-component/commits/main"><img alt="GH-last-commit" src="https://img.shields.io/github/last-commit/Elwinmage/ha-vpn-monitor-component.svg?style=flat-square" /></a>
+<a href="https://github.com/Elwinmage/ha-vpn-monitor-component/actions/workflows/integration.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/Elwinmage/ha-vpn-monitor-component/integration.yml?branch=main&amp;style=flat-square&amp;label=tests" /></a>
+<a href="https://github.com/Elwinmage/ha-vpn-monitor-component/actions/workflows/hassfest.yml"><img alt="hassfest" src="https://img.shields.io/github/actions/workflow/status/Elwinmage/ha-vpn-monitor-component/hassfest.yml?branch=main&amp;style=flat-square&amp;label=hassfest" /></a>
+<a href="https://github.com/Elwinmage/ha-vpn-monitor-component/actions/workflows/hacs.yml"><img alt="HACS" src="https://img.shields.io/github/actions/workflow/status/Elwinmage/ha-vpn-monitor-component/hacs.yml?branch=main&amp;style=flat-square&amp;label=HACS" /></a>
+<a href="https://github.com/Elwinmage/ha-vpn-monitor-component"><img alt="Marketplace Badge" src="https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg?style=flat-square" /></a>
+<a href="https://opensource.org/licenses/MIT"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square" /></a></p>
+<p><strong>Dostępne języki:</strong>
+<a href="../fr/README.fr.md"><img src="https://flagcdn.com/48x36/fr.png" width="24" height="18" alt="Français" /></a>
+<a href="../../README.md"><img src="https://flagcdn.com/48x36/gb.png" width="24" height="18" alt="English" /></a>
+<a href="../es/README.es.md"><img src="https://flagcdn.com/48x36/es.png" width="24" height="18" alt="Español" /></a>
+<a href="../de/README.de.md"><img src="https://flagcdn.com/48x36/de.png" width="24" height="18" alt="Deutsch" /></a>
+<a href="README.pl.md"><img src="https://flagcdn.com/48x36/pl.png" width="24" height="18" alt="Polski" /></a>
+<a href="../pt/README.pt.md"><img src="https://flagcdn.com/48x36/pt.png" width="24" height="18" alt="Português" /></a>
+<a href="../it/README.it.md"><img src="https://flagcdn.com/48x36/it.png" width="24" height="18" alt="Italiano" /></a>
+<a href="../nl/README.nl.md"><img src="https://flagcdn.com/48x36/nl.png" width="24" height="18" alt="Nederlands" /></a></p>
+<p>Śledź peery swoich serwerów VPN w Home Assistant: kto jest połączony, od kiedy,
+ile danych przesłał i z jakiego adresu publicznego. Jedna integracja, jedna
+karta Lovelace, wiele technologii VPN.</p>
+<p align="center">
+  <img src="../images/card.png" alt="Karta VPN Monitor: peery interfejsu WireGuard, dane demonstracyjne" width="548">
+</p>
+
+<h2>Obsługiwane serwery</h2>
+<table>
+<thead>
+<tr>
+<th>Konektor</th>
+<th>Czyta</th>
+<th>Potrafi też</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WireGuard</strong>, przez <a href="https://github.com/donaldzou/WGDashboard">WGDashboard</a></td>
+<td>wszystkie peery, połączone i nie</td>
+<td>włączyć i wyłączyć interfejs, zablokować i dopuścić peera, wyzerować jego liczniki, zmierzyć chwilową przepustowość</td>
+</tr>
+<tr>
+<td><strong>OpenVPN</strong>, interfejs zarządzania</td>
+<td>połączonych klientów</td>
+<td>rozłączyć klienta</td>
+</tr>
+<tr>
+<td><strong>OpenVPN</strong>, plik stanu</td>
+<td>połączonych klientów</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Encje powstają tylko dla tego, co konektor naprawdę potrafi: plik stanu daje
+czujniki i nic, co udawałoby sterowanie serwerem.</p>
+<p>Dodaj po jednym wpisie na serwer: Home Assistant z jednym serwerem WireGuard i
+dwoma serwerami OpenVPN ma trzy wpisy, a ta sama karta może pokazać każdy z nich.</p>
+<h2>Wymagania</h2>
+<ul>
+<li>Home Assistant 2026.9.0 lub nowszy</li>
+<li>Dla WireGuard: WGDashboard 4.x osiągalny z Home Assistant (domyślny port
+  <code>10086</code>) oraz klucz API, utworzony w <strong>Settings</strong> → <strong>API Keys</strong></li>
+<li>Dla OpenVPN przez interfejs zarządzania, w konfiguracji serwera:</li>
+</ul>
+<p><code># związany z adresem, który osiąga Home Assistant, nigdy z 0.0.0.0
+  management 192.168.0.10 5555 /etc/openvpn/management-password</code></p>
+<p>Plik zawiera hasło w pierwszym wierszu. Interfejs zarządzania pozwala
+  sterować serwerem: trzymaj go w zaufanej sieci i ustaw to hasło.</p>
+<ul>
+<li>Dla OpenVPN przez plik stanu, w konfiguracji serwera:</li>
+</ul>
+<p><code>status /var/log/openvpn/status.log 10
+  status-version 2</code></p>
+<p>Plik musi być czytelny dla Home Assistant, więc oba działają na tej samej
+  maszynie albo plik jest współdzielony. W przeciwnym razie użyj interfejsu
+  zarządzania.</p>
+<h2>Instalacja</h2>
+<p>Przez Marketplace Home Assistant (HACS): dodaj to repozytorium jako repozytorium
+własne typu <em>Integracja</em>, pobierz <strong>VPN Monitor</strong>, zrestartuj Home Assistant i
+dodaj integrację w <strong>Ustawienia → Urządzenia i usługi</strong>.</p>
+<p>Ręcznie: skopiuj <code>custom_components/vpn_monitor</code> do katalogu <code>config</code> i
+zrestartuj. W kopii rozwojowej zbuduj najpierw kartę poleceniem
+<code>npm ci &amp;&amp; npm run build</code> w <code>card/</code>; integracja sama ją udostępnia, nie trzeba
+więc deklarować żadnego zasobu Lovelace.</p>
+<h2>Konfiguracja</h2>
+<p>Kreator pyta, jaki to rodzaj serwera, a potem jak się z nim połączyć. Następnie
+<strong>Konfiguruj</strong> oferuje to, co konektor obsługuje:</p>
+<table>
+<thead>
+<tr>
+<th>Opcja</th>
+<th>Domyślnie</th>
+<th>Uwagi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monitorowane tunele</td>
+<td>wszystkie znalezione</td>
+<td>tylko WireGuard, który ma wiele interfejsów</td>
+</tr>
+<tr>
+<td>Interwał odpytywania</td>
+<td>60 s</td>
+<td>od 10 s do 3600 s</td>
+</tr>
+<tr>
+<td>Chwilowa przepustowość</td>
+<td>wyłączona</td>
+<td>tylko WireGuard; WGDashboard mierzy ją przez sekundę, więc każde odpytanie trwa o sekundę dłużej na aktywny tunel</td>
+</tr>
+</tbody>
+</table>
+<p>Adres i dane logowania zmienisz później przez <strong>Skonfiguruj ponownie</strong>.</p>
+<h2>Urządzenia i encje</h2>
+<p>Trzy poziomy urządzeń: serwer, jego tunele (interfejs WireGuard, instancja
+OpenVPN) i ich peery.</p>
+<table>
+<thead>
+<tr>
+<th>Poziom</th>
+<th>Encje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serwer</td>
+<td>połączone peery, peery, tunele (diagnostyka), odśwież (konfiguracja)</td>
+</tr>
+<tr>
+<td>Tunel</td>
+<td>przełącznik tunelu, połączone peery, peery, odebrane, wysłane, pobieranie, wysyłanie, adres i port nasłuchu (diagnostyka)</td>
+</tr>
+<tr>
+<td>Peer</td>
+<td>połączony, połączony od, odebrane, wysłane, przełącznik dostępu, punkt końcowy i adres (diagnostyka), wyzerowanie liczników i rozłączenie (konfiguracja)</td>
+</tr>
+</tbody>
+</table>
+<p>Liczniki podawane są w GiB. Peer WireGuard jest uznawany za połączonego, gdy
+jego ostatni handshake jest młodszy niż trzy minuty — tę zasadę stosuje
+WGDashboard; klient OpenVPN jest połączony, dopóki figuruje w stanie.</p>
+<p>Dwa szczegóły:</p>
+<ul>
+<li>Klient OpenVPN, który się rozłącza, <strong>znika ze stanu</strong>. Każdy raz widziany
+  klient jest zachowywany i raportowany jako rozłączony, a urządzenia z
+  poprzedniego uruchomienia są odczytywane przy starcie: lista przetrwa więc
+  restart.</li>
+<li><strong>Wyzeruj liczniki</strong> w WireGuard sprawia, że WGDashboard blokuje i ponownie
+  dopuszcza peera, który łączy się zaraz potem. Przycisk jest domyślnie
+  wyłączony.</li>
+</ul>
+<h2>Karta</h2>
+<p>Dodaj kartę <strong>VPN Monitor</strong> z listy kart i wybierz urządzenie serwera. W YAML:</p>
+<pre><code class="language-yaml">type: custom:vpn-monitor-card
+device_id: 0a1b2c3d4e5f...   # urządzenie serwera
+title: VPN
+tunnels: [wg0]               # wszystkie odpytywane tunele, gdy pominięte
+sort: status                 # status | name | traffic | handshake
+show_restricted: false
+show_details: true           # publiczny punkt końcowy i adresy
+show_controls: true          # przełączniki tunelu i dostępu
+default_state: expanded      # expanded | collapsed
+</code></pre>
+<p>W nagłówku jest ikona odświeżania, która naciska przycisk odświeżania
+integracji: serwer jest odpytywany natychmiast, a nie dopiero po upływie
+interwału.</p>
+<p>Kliknięcie nagłówka zwija kartę, kliknięcie peera otwiera jego encję. Karta
+czyta dane z atrybutów <code>server</code>, <code>key</code>, <code>provider</code>, <code>tunnel</code> i <code>peer</code>, które
+integracja umieszcza na każdej encji, więc nie zależy ani od identyfikatorów
+encji, ani od języka interfejsu.</p>
+<h2>Prywatność</h2>
+<p>WGDashboard zwraca cały wiersz każdego peera, wraz z kluczem prywatnym
+WireGuard i kluczem współdzielonym. Klient usuwa oba zaraz po otrzymaniu
+odpowiedzi: nie trafiają ani do stanów, ani do logów debugowania, ani do
+diagnostyki. Diagnostyka ukrywa też dane logowania, identyfikatory i nazwy
+peerów, publiczne punkty końcowe oraz notatki.</p>
+<h2>Rozwój</h2>
+<pre><code class="language-bash">pre-commit install            # hooki same instalują swoje zależności
+python -m pytest tests/integration --cov --cov-config=.coveragerc
+npm ci --prefix card &amp;&amp; npm --prefix card run build
+npm --prefix card test              # buduje kartę i renderuje ją w DOM
+python scripts/generate_brand.py   # ponowne wygenerowanie obrazów marki
+</code></pre>
+<p>Pokrycie testami musi pozostać na 100 %; raporty trafiają do <code>reports/</code>. Dodanie
+kolejnej technologii VPN mieści się w jednym pliku w
+<code>custom_components/vpn_monitor/providers/</code>: nadaj temu, co mówi serwer, kształt
+modeli z <code>models.py</code>, zadeklaruj w capabilities, co potrafi, a encje, opcje i
+karta pójdą za tym.</p>
