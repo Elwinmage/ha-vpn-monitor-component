@@ -42,7 +42,9 @@ repos:
         language: python
         # Home Assistant 2026.9 and later require Python 3.14.2
         language_version: python3.14
-        additional_dependencies: &hass_deps [pytest-homeassistant-custom-component, mypy]
+        # habluetooth 10 dropped util.recover_adapter, still patched by the
+        # pytest-homeassistant-custom-component plugin: drop once it follows
+        additional_dependencies: &hass_deps [pytest-homeassistant-custom-component, "habluetooth<10", mypy]
         entry: python -m mypy custom_components/vpn_monitor --ignore-missing-imports --follow-imports=silent
         files: ^custom_components/vpn_monitor/.*\.py$
         pass_filenames: false

@@ -114,6 +114,8 @@ async def test_reauth_flow(
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reauth_successful"
     assert config_entry.data[CONF_API_KEY] == "fresh"
+    # the flow schedules a reload: let it finish before the test ends
+    await hass.async_block_till_done()
 
 
 async def test_reconfigure_flow(
@@ -127,6 +129,8 @@ async def test_reconfigure_flow(
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reconfigure_successful"
     assert config_entry.data[CONF_VERIFY_SSL] is False
+    # the flow schedules a reload: let it finish before the test ends
+    await hass.async_block_till_done()
 
 
 async def test_reconfigure_flow_refuses_another_server(
